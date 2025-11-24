@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étude Financière de Projet</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Étude Financière">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ÉTUDE FINANCIÈRE DE PROJET</h1>
+        </header>
+
+        <section class="project-info">
+            <h2>Informations du Projet</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label for="propriete">Propriété dite:</label>
+                    <input type="text" id="propriete" placeholder="Nom de la propriété">
+                </div>
+                <div class="info-item">
+                    <label for="tf">TF:</label>
+                    <input type="text" id="tf" placeholder="Numéro TF">
+                </div>
+                <div class="info-item">
+                    <label for="lotissement">Nom du Lotissement:</label>
+                    <input type="text" id="lotissement" placeholder="Nom du lotissement">
+                </div>
+            </div>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Acquisition du Terrain</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>%</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1- Coût du terrain</td>
+                        <td><input type="number" id="surface" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="percentage">-</td>
+                        <td class="result" id="coutTerrain">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>2- Frais d'enregistrement</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="percentage">5%</td>
+                        <td class="result" id="fraisEnregistrement">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>3- Conservation foncière</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="percentage">1.5%</td>
+                        <td class="result" id="conservationFonciere">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>4- Honoraires de notaires</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="percentage">1%</td>
+                        <td class="result" id="honorairesNotaires">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="4"><strong>TOTAL ACQUISITION</strong></td>
+                        <td class="result total" id="totalAcquisition">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Étude du Projet</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Étude architecturale, BET, BCT, topo, labo, service</td>
+                        <td><input type="number" id="surfaceEtude" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2Etude" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutEtude">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Frais des études (5.5%)</td>
+                        <td colspan="2"><input type="number" id="inputFraisEtudes" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="fraisEtudes">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL ÉTUDE</strong></td>
+                        <td class="result total" id="totalEtude">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Droits Fonciers et Divers</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TNB (taxe sur les terrains non bâtis)</td>
+                        <td><input type="number" id="surfaceTNB" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2TNB" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutTNB">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Commune (autorisation de construire)</td>
+                        <td><input type="number" id="surfaceCommune" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2Commune" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutCommune">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Protection civil</td>
+                        <td><input type="number" id="surfaceProtectionCivil" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2ProtectionCivil" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutProtectionCivil">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Agence urbaine</td>
+                        <td><input type="number" id="surfaceAgenceUrbaine" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2AgenceUrbaine" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutAgenceUrbaine">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>SRM (assainissement / eau potable)</td>
+                        <td><input type="number" id="surfaceSRMEau" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2SRMEau" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutSRMEau">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>SRM (Électrification)</td>
+                        <td><input type="number" id="surfaceSRMElec" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2SRMElec" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutSRMElec">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Frais éclatement des titres</td>
+                        <td colspan="2"><input type="number" id="inputFraisEclatement" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="fraisEclatement">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Mise à jour (1%)</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="result" id="miseAJour">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Éclatement (1.5%)</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="result" id="eclatement">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL DROITS FONCIERS</strong></td>
+                        <td class="result total" id="totalDroits">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Commercialisation du Projet</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Frais financier: bureau de vente, Publicité, Marketing</td>
+                        <td><input type="number" id="surfaceCommercialisation" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2Commercialisation" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutCommercialisation">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Frais de commercialisation (5%)</td>
+                        <td colspan="2"><input type="number" id="inputFraisCommercialisation" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="fraisCommercialisation">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL COMMERCIALISATION</strong></td>
+                        <td class="result total" id="totalCommercialisationSection">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Travaux de Construction et Finition</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Aménagement: voies / espace verts / C.P / …..</td>
+                        <td><input type="number" id="surfaceAmenagement" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2Amenagement" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutAmenagement">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Coût des réseaux (assainissement, électricité, eau potable)</td>
+                        <td><input type="number" id="surfaceReseaux" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2Reseaux" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutReseaux">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL TRAVAUX</strong></td>
+                        <td class="result total" id="totalTravaux">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section cout-global">
+            <h2>COÛT GLOBAL D'INVESTISSEMENT</h2>
+            <table class="calc-table">
+                <tbody>
+                    <tr class="global-row">
+                        <td><strong>COÛT TOTAL DU PROJET</strong></td>
+                        <td class="result total-global" id="coutGlobal">0.00 DHS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section">
+            <h2>Revenus Projetés</h2>
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Surf couverte/m²</th>
+                        <th>Prix en DHS/(m²)</th>
+                        <th>Prix total (DHS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Surface commerces vendable HC2</td>
+                        <td><input type="number" id="surfaceCommercesHC2" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2CommercesHC2" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutCommercesHC2">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Surface habitation vendable HE2</td>
+                        <td><input type="number" id="surfaceHabitationHE2" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2HabitationHE2" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutHabitationHE2">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Surface EQUI vendable</td>
+                        <td><input type="number" id="surfaceEQUI" class="input-field" placeholder="0" step="0.01"></td>
+                        <td><input type="number" id="prixM2EQUI" class="input-field" placeholder="0" step="0.01"></td>
+                        <td class="result" id="coutEQUI">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL COMMERCIALISATION</strong></td>
+                        <td class="result total" id="totalCommercialisationRevenus">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section total-commercialisation">
+            <h2>Revenus Projetés</h2>
+            <table class="calc-table">
+                <tbody>
+                    <tr class="global-row">
+                        <td><strong>TOTAL COMMERCIALISATION</strong></td>
+                        <td class="result total-global" id="totalCommercialisationRevenusGlobal">0.00 DHS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="calculation-section rentabilite">
+            <h2>Rentabilité</h2>
+            <table class="calc-table">
+                <tbody>
+                    <tr>
+                        <td><strong>A. Bénéfice brut attendu</strong></td>
+                        <td class="result" id="beneficeBrut">0.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B. Impôts (20%)</strong></td>
+                        <td class="result" id="impots">0.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C. Bénéfice net</strong></td>
+                        <td class="result" id="beneficeNet">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>D. Taux de rentabilité net</strong></td>
+                        <td class="result total" id="tauxRentabilite">0.00%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="actions">
+            <button id="saveBtn" class="btn btn-success">💾 Sauvegarder le projet</button>
+            <button id="loadBtn" class="btn btn-info">📂 Charger un projet</button>
+            <button id="listBtn" class="btn btn-warning">📋 Mes projets</button>
+            <button id="resetBtn" class="btn btn-secondary">🔄 Réinitialiser</button>
+            <button id="printBtn" class="btn btn-primary">🖨️ Imprimer</button>
+        </section>
+
+        <footer class="signature">
+            <p>S.AIT CHATTOU</p>
+        </footer>
+    </div>
+
+    <!-- Modal pour sauvegarder -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeSave">&times;</span>
+            <h2>Sauvegarder le projet</h2>
+            <label for="projectName">Nom du projet:</label>
+            <input type="text" id="projectName" class="modal-input" placeholder="Entrez le nom du projet">
+            <div class="modal-actions">
+                <button id="confirmSave" class="btn btn-success">Sauvegarder</button>
+                <button id="cancelSave" class="btn btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour charger -->
+    <div id="loadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLoad">&times;</span>
+            <h2>Charger un projet</h2>
+            <div id="projectList"></div>
+        </div>
+    </div>
+
+    <!-- Modal pour liste des projets -->
+    <div id="listModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeList">&times;</span>
+            <h2>Mes projets sauvegardés</h2>
+            <div id="projectListManage"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker enregistré avec succès:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Erreur lors de l\'enregistrement du Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
